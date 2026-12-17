@@ -44,6 +44,7 @@ add_action(&apos;init&apos;, function() {
     &apos;show_in_rest&apos; =&gt; true,
   ];
   register_post_type(&apos;events&apos;, $args);
+  // Flush rewrite rules once after activation via Settings &gt; Permalinks or after_switch_theme.
 });
 ?&gt;</code></pre>
 

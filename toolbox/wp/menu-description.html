@@ -13,11 +13,13 @@ title: "Menu description (wordpress)"
  */
 add_filter(&apos;walker_nav_menu_start_el&apos;, function($item_output, $item, $depth, $args) {
   if (!empty($item-&gt;description)) {
-    $pattern = &apos;/&quot;&gt;&apos;.preg_quote($args-&gt;link_before.$item-&gt;title, &apos;/&apos;).&apos;/&apos;;
-    $replacement = &apos;&quot;&gt;&apos;.$args-&gt;link_before
-      .&apos;&lt;span class=&quot;menu-title&quot;&gt;&apos;.esc_html($item-&gt;title).&apos;&lt;/span&gt;&apos;
-      .&apos;&lt;span class=&quot;menu-description&quot;&gt;&apos;.esc_html($item-&gt;description).&apos;&lt;/span&gt;&apos;;
-    $item_output = preg_replace($pattern, $replacement, $item_output, 1);
+    $pattern = &apos;/(&lt;a\b[^&gt;]*&gt;&apos;.preg_quote($args-&gt;link_before, &apos;/&apos;).&apos;)(.*?)(&apos;.preg_quote($args-&gt;link_after, &apos;/&apos;).&apos;&lt;\/a&gt;)/s&apos;;
+    $item_output = preg_replace_callback($pattern, function($matches) use ($item) {
+      return $matches[1]
+        .&apos;&lt;span class=&quot;menu-title&quot;&gt;&apos;.$matches[2].&apos;&lt;/span&gt;&apos;
+        .&apos;&lt;span class=&quot;menu-description&quot;&gt;&apos;.esc_html($item-&gt;description).&apos;&lt;/span&gt;&apos;
+        .$matches[3];
+    }, $item_output, 1);
   }
   return $item_output;
 }, 10, 4);

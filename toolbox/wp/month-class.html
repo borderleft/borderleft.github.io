@@ -11,15 +11,12 @@ title: "Month class (wordpress)"
 /**
  * Add a current month class to the archive widget.
  */
-add_filter(&apos;get_archives_link&apos;, function($link_html) {
-  if (is_month()) {
-    $current_month = get_the_date(&quot;F Y&quot;);
-    if (strpos($link_html, $current_month) !== false) {
-      $link_html = preg_replace(&apos;/&lt;li&gt;/i&apos;, &apos;&lt;li class=&quot;current-month&quot;&gt;&apos;, $link_html, 1);
-    }
+add_filter(&apos;get_archives_link&apos;, function($link_html, $url, $text, $format, $before, $after, $selected = false) {
+  if ($selected) {
+    $link_html = preg_replace(&apos;/&lt;li&gt;/i&apos;, &apos;&lt;li class=&quot;current-month&quot;&gt;&apos;, $link_html, 1);
   }
   return $link_html;
-});
+}, 10, 7);
 ?&gt;</code></pre>
 
 <p><code>functions.php</code></p>

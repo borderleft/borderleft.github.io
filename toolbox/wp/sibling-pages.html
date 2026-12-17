@@ -16,6 +16,7 @@ title: "Sibling pages (wordpress)"
 
   $children = wp_list_pages([
     &apos;parent&apos; =&gt; $page,
+    &apos;depth&apos; =&gt; 1,
     &apos;echo&apos; =&gt; false,
     &apos;title_li&apos; =&gt; &apos;&apos;,
   ]);

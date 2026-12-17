@@ -13,7 +13,9 @@ title: "Search filter (wordpress)"
  */
 add_action(&apos;pre_get_posts&apos;, function($query) {
   if (!is_admin() &amp;&amp; $query-&gt;is_main_query() &amp;&amp; $query-&gt;is_search()) {
-    $query-&gt;set(&apos;post_type&apos;, &apos;post&apos;);
+    $post_types = get_post_types([&apos;exclude_from_search&apos; =&gt; false]);
+    unset($post_types[&apos;page&apos;]);
+    $query-&gt;set(&apos;post_type&apos;, $post_types);
   }
 });
 ?&gt;</code></pre>

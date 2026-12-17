@@ -13,6 +13,9 @@ title: "Redirect to 404 (wordpress)"
   status_header(404);
   nocache_headers();
   $template = get_404_template();
+  if (!$template) {
+    $template = get_index_template();
+  }
   if ($template) {
     include $template;
   }
